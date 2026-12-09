@@ -59,6 +59,14 @@ Args:
 
 A corner sash is not an arg of `children`. Set `badge` in the child page's front matter to `New`, `Updated`, `Beta`, or `Deprecated`. Any other value is ignored. See [Cards › Corner sash](../03-layout/#corner-sash).
 
+`type="card"` listings also render `product` chips from each child page's [`product`](../../authoring/01-front-matter/#product) front matter below the meta row, matching the auto card-grid:
+
+```markdown
+{{</* children page="/workshops" type="card" */>}}
+```
+
+{{% children page="/workshops" type="card" %}}
+
 Pairs nicely with the `weight` front-matter key for explicit ordering.
 
 ### `divider`

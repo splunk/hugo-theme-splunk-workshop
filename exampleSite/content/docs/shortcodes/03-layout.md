@@ -401,7 +401,7 @@ The wrapper auto-applies `viewBox="0 0 24 24"`, `stroke="currentColor"`, and 2px
 
 ## Cards
 
-`{{</* card */>}}` and `{{</* children type="card" */>}}` share one renderer (`layouts/_partials/cards/shortcode-card.html`), so title size, body copy, image/hero slot, meta row, hover ring, and completion tick match regardless of how the card was authored.
+`{{</* card */>}}` and `{{</* children type="card" */>}}` share one renderer (`layouts/_partials/cards/shortcode-card.html`), so title size, body copy, image/hero slot, meta row, hover ring, and completion tick match regardless of how the card was authored. `{{</* children type="card" */>}}` also reads each child's [`product`](../../authoring/01-front-matter/#product) front matter and renders product chips below the meta row.
 
 **Image vs icon precedence** (same for both call paths):
 

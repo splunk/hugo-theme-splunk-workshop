@@ -1,0 +1,39 @@
+{{- /*
+  Product chips row for listing cards. Pass the raw `product` front-matter
+  value:
+    "ITSI"                                  one gradient chip, no tooltip
+    ["LO", "Log Observer"]                  one chip + tooltip
+    ["LO", "Log Observer", "blue"]          one chip + tooltip + colour
+    ["LO", "blue"]                          one chip + colour, no tooltip
+    [["LO", "Log Observer", "blue"], ...]   one chip per inner list
+
+  Whitespace is trimmed so this stays safe inside percent-form
+  {{% children %}} shortcodes (where indented HTML becomes a code block).
+*/ -}}
+{{- $products := slice -}}
+{{- with . -}}
+  {{- if reflect.IsSlice . -}}
+    {{- $nested := false -}}
+    {{- range . }}{{ if reflect.IsSlice . }}{{ $nested = true }}{{ end }}{{ end -}}
+    {{- if $nested -}}
+      {{- range . -}}
+        {{- $item := partial "cards/product-fields.html" . -}}
+        {{- if $item.short }}{{ $products = $products | append $item }}{{ end -}}
+      {{- end -}}
+    {{- else if or (eq (len .) 2) (eq (len .) 3) -}}
+      {{- $item := partial "cards/product-fields.html" . -}}
+      {{- if $item.short }}{{ $products = $products | append $item }}{{ end -}}
+    {{- else -}}
+      {{- range . -}}
+        {{- $item := partial "cards/product-fields.html" . -}}
+        {{- if $item.short }}{{ $products = $products | append $item }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $item := partial "cards/product-fields.html" . -}}
+    {{- if $item.short }}{{ $products = $products | append $item }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $products) 0 -}}
+<div class="card__products">{{- range $i, $item := $products -}}<span class="card__product{{ with $item.color }} card__product--{{ . }}{{ end }}"{{ with $item.name }} style="anchor-name: --card-product-{{ $i }}"{{ end }}>{{ $item.short }}{{ with $item.name }}<span class="sr-only">, {{ . }}</span>{{ end }}</span>{{- with $item.name }}<span class="card__product-tip" style="position-anchor: --card-product-{{ $i }}" aria-hidden="true">{{ . }}</span>{{- end }}{{- end -}}</div>
+{{- end -}}

@@ -5,6 +5,12 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.33] - 2026-12-09
+
+### Fixed
+
+- **Product chips render on `children type="card"` listings.** `layouts/shortcodes/children.html` and `cards/shortcode-card.html` now share the `cards/products.html` partial with `cards/card-from-page.html`, so child pages with `product` front matter display their chips and tooltips below the meta row just like the auto card-grid.
+
 ## [0.13.32] - 2026-11-23
 
 ### Fixed

@@ -105,7 +105,7 @@ Free-form text. Common values: `beginner`, `intermediate`, `advanced`. Renders i
 
 ### `product`
 
-Chips on their own line at the bottom of a listing card, under the time and page count, so the workshop `title` can stay short. Listing cards are the auto card-grid, a hero's child grid, and `{{</* cards-by-category */>}}`. A hand-written `{{</* card */>}}` does not read this key.
+Chips on their own line at the bottom of a listing card, under the time and page count, so the workshop `title` can stay short. Listing cards are `{{</* children type="card" */>}}`, the auto card-grid, a hero's child grid, and `{{</* cards-by-category */>}}`. A hand-written `{{</* card */>}}` does not read this key.
 
 One product is a string, or a list of abbreviation, full name, and an optional colour. Several products are a list of those lists. The full name shows in a tooltip while the pointer is on that chip. With no colour the chip uses the magenta–orange gradient. Omit `product` and the line disappears.
 
