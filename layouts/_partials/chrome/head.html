@@ -43,15 +43,6 @@
       as="font" type="font/woff2" crossorigin>
 {{- end }}
 
-{{- /* Same LCP preload for Splunk Data Sans Pro Bold. URL must stay in
-       sync with theme-vars.html (search SplunkDataSansPro_Bd). */ -}}
-{{- if $p.splunkDataSansPro }}
-<link rel="preconnect" href="https://assets.portal.heretto.com" crossorigin>
-<link rel="preload"
-      href="https://assets.portal.heretto.com/splunk/26.02.26/SplunkDataSansPro_Bd.ttf"
-      as="font" type="font/ttf" crossorigin>
-{{- end }}
-
 {{- /* Theme tokens (Hugo params → CSS custom properties) */ -}}
 {{ partial "chrome/theme-vars.html" . }}
 

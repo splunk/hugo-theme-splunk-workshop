@@ -106,7 +106,7 @@ OTEL
 
 ### Emphasis
 
-`**strong**` renders at weight 650 in full ink. `*em*` is true italic. The slightly-bolder-than-700 weight on strong is deliberate — feels heavier against the lighter Inter / Splunk Data Sans Pro body weights without crossing into display-bold.
+`**strong**` renders at weight 650 in full ink. `*em*` is true italic. The slightly-bolder-than-700 weight on strong is deliberate — feels heavier against the lighter Inter body weights without crossing into display-bold.
 
 ## Customising
 

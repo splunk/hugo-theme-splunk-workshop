@@ -56,11 +56,9 @@ async function ensureReveal() {
   revealLoaded = Promise.all([
     loadCSS(`${REVEAL_BASE}/reveal.min.css`,      SRI.revealCSS),
     loadCSS(`${REVEAL_BASE}/theme/black.min.css`, SRI.blackCSS),
-    /* Inter (with the display optical-size axis) — distinct from the
-       workshop site's Splunk Data Sans Pro so slide typography reads as
-       its own thing. Google Fonts content is dynamic so SRI isn't
-       practical here; impact of a Google Fonts compromise is bounded
-       to glyph rendering. */
+    /* Inter with the display optical-size axis for slide typography.
+       Google Fonts content is dynamic so SRI isn't practical here;
+       impact of a Google Fonts compromise is bounded to glyph rendering. */
     loadCSS("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap"),
     loadScript(`${REVEAL_BASE}/reveal.min.js`,    SRI.revealJS),
   ]).catch((err) => {

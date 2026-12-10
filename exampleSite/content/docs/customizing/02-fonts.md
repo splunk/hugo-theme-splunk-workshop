@@ -5,7 +5,7 @@ weight      = 20
 +++
 
 {{< lead >}}
-The theme defaults to **Inter** (Google Fonts) for display and body, paired with **JetBrains Mono** for code. Three params change every font on the site. Splunk sites can opt back into **Splunk Data Sans Pro** with one extra flag — see below.
+The theme defaults to **Inter** (Google Fonts) for display and body, paired with **JetBrains Mono** for code. Three params change every font on the site.
 {{< /lead >}}
 
 ## The three font slots
@@ -23,21 +23,6 @@ The theme defaults to **Inter** (Google Fonts) for display and body, paired with
 | `fontDisplay` | Headings, hero title, callout titles, brand wordmark |
 | `fontBody` | Prose, lead paragraphs, sidebar, TOC, navigation |
 | `fontMono` | Code blocks, inline code, file chips, terminal, kbd, eyebrows, file-tree, badges |
-
-## Opt in to Splunk Data Sans Pro
-
-For Splunk-branded sites, flip a single boolean and point the font params at the family. The theme emits six `@font-face` rules pointing at Splunk's own CDN (the same TTF files `help.splunk.com` serves), so no Google Fonts request is needed for the display/body slot.
-
-```toml
-[params]
-  splunkDataSansPro = true
-  fontUrl     = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
-  fontDisplay = "'Splunk Data Sans Pro', ui-sans-serif, system-ui, sans-serif"
-  fontBody    = "'Splunk Data Sans Pro', ui-sans-serif, system-ui, sans-serif"
-  fontMono    = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
-```
-
-When `splunkDataSansPro` is unset (or `false`), the `@font-face` block in [`layouts/_partials/chrome/theme-vars.html`](https://github.com/splunk/hugo-theme-splunk-workshop/blob/main/layouts/_partials/chrome/theme-vars.html) is skipped entirely — no Heretto-CDN requests fire. The exampleSite/ demo uses exactly this opt-in.
 
 ## Switching to a different stack
 
