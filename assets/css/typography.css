@@ -159,7 +159,7 @@ blockquote {
   font-weight: 400;
   line-height: 1.55;
   color: var(--color-ink);
-  box-shadow: 0 1px 3px color-mix(in oklab, var(--color-ink) 4%, transparent);
+  box-shadow: 0 1px 3px color-mix(in oklab, var(--color-shadow) 6%, transparent);
 }
 /* Opening curly quote — top-left, upright display type so it reads as
    typographic ornament, not as a glyph in the prose. */

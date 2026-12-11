@@ -47,6 +47,12 @@
     --color-border-dark:        {{ $p.colorBorderDark        | default "#1F2C44" }};
     --color-border-strong-dark: {{ $p.colorBorderStrongDark  | default "#2A3A56" }};
 
+    /* Non-inverting overlay scrims & shadow base — anchored to the dark
+       canvas so modal backdrops and drop shadows stay dark in both modes. */
+    --color-scrim:         color-mix(in oklab, var(--canvas-from-dark) 60%, transparent);
+    --color-scrim-strong:  color-mix(in oklab, var(--canvas-from-dark) 88%, transparent);
+    --color-shadow:        var(--canvas-from-dark);
+
     /* Typography */
     --font-display: {{ $p.fontDisplay | default "'Inter', ui-sans-serif, system-ui, sans-serif" | safeCSS }};
     --font-body:    {{ $p.fontBody    | default "'Inter', ui-sans-serif, system-ui, sans-serif" | safeCSS }};
@@ -114,5 +120,7 @@
     --color-accent-text:   {{ $p.colorAccentTextDark    | default "#FF7DBA" }};
     --code-bg:             var(--code-bg-dark);
     --code-header-bg:      var(--code-header-bg-dark);
+    --color-scrim:         color-mix(in oklab, var(--canvas-from-dark) 72%, transparent);
+    --color-scrim-strong:  color-mix(in oklab, var(--canvas-from-dark) 94%, transparent);
   }
 </style>

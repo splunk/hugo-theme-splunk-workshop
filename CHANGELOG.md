@@ -5,6 +5,12 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.36] - 2026-12-11
+
+### Fixed
+
+- **Modal scrims and drop shadows stay dark in dark mode.** The lightbox, site search, and keyboard-shortcuts backdrops previously derived their background from `--color-ink`, which inverted to a bright off-white sheet in dark mode. Added non-inverting `--color-scrim`, `--color-scrim-strong`, and `--color-shadow` tokens anchored to `--canvas-from-dark` and updated modal backdrops and component shadows to use them.
+
 ## [0.13.35] - 2026-12-11
 
 ### Added

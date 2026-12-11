@@ -186,7 +186,7 @@
   background: var(--color-paper);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 8px 28px color-mix(in oklab, var(--color-ink) 12%, transparent);
+  box-shadow: 0 8px 28px color-mix(in oklab, var(--color-shadow) 16%, transparent);
   z-index: 50;
 }
 .lang-switch__menu li { margin: 0; }

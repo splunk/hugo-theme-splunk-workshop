@@ -913,7 +913,7 @@ pre.file-tree .file-tree__dir-line {
   border-radius: 999px;
   padding: 0.55rem 1rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px color-mix(in oklab, var(--color-ink) 12%, transparent);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--color-shadow) 16%, transparent);
   transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .figure--tall.is-expanded .figure__toggle { box-shadow: none; }
