@@ -5,6 +5,12 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.35] - 2026-12-11
+
+### Added
+
+- **Tall portrait screenshots collapse cleanly inline and scroll at full width in the lightbox.** Markdown and shortcode figures taller than `1.35:1` (and over `900px` high) automatically clip to `520px` with a bottom scrim and a **Show full screenshot / Collapse screenshot** toggle (`tall="false"` opts out on `{{< image >}}` / `{{< figure >}}`). Clicking a tall screenshot opens the lightbox in a top-aligned vertical scroll mode at readable width (`max-width: 960px`) with a fixed **Fit to screen / Actual width** toggle, instead of shrinking it to `90vh`. Print stylesheets always render the full image unclipped.
+
 ## [0.13.33] - 2026-12-09
 
 ### Fixed

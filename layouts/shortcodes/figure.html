@@ -4,6 +4,7 @@
 {{- $caption := .Get "caption" | default (.Get 1) -}}
 {{- $title   := .Get "title"   -}}
 {{- $align   := .Get "align"   | default "" -}}
+{{- $tall    := .Get "tall"    | default "" -}}
 {{- $url := $src -}}
 {{- $hasScheme := gt (len (findRE `^[A-Za-z][A-Za-z0-9+.-]*:` $src)) 0 -}}
 {{- $isAbsoluteURI := or $hasScheme (hasPrefix $src "//") -}}
@@ -16,7 +17,7 @@
     {{- warnidf (printf "figure-missing-%s" $src) "{{< figure >}}: %q not found in page bundle %q" $src .Page.Path -}}
   {{- end -}}
 {{- end -}}
-<figure class="figure {{ with $align }}figure--align-{{ . }}{{ end }}">
+<figure class="figure {{ with $align }}figure--align-{{ . }}{{ end }}"{{ with $tall }} data-tall="{{ . }}"{{ end }}>
   <div class="figure__inner">
     <img src="{{ $url | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
   </div>

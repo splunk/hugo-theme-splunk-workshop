@@ -32,8 +32,14 @@
   .site-footer__inner,
   .site-footer__social,
   .site-search,
-  .site-search-trigger {
+  .site-search-trigger,
+  .figure__curtain,
+  .lightbox {
     display: none !important;
+  }
+
+  .figure--tall .figure__inner {
+    max-height: none !important;
   }
 
   body {

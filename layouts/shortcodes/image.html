@@ -20,6 +20,7 @@
 {{- $align   := .Get "align"   | default "" -}}
 {{- $width   := .Get "width"   | default "" -}}
 {{- $height  := .Get "height"  | default "" -}}
+{{- $tall    := .Get "tall"    | default "" -}}
 {{- $url := $src -}}
 {{- $hasScheme := gt (len (findRE `^[A-Za-z][A-Za-z0-9+.-]*:` $src)) 0 -}}
 {{- $isAbsoluteURI := or $hasScheme (hasPrefix $src "//") -}}
@@ -36,7 +37,7 @@
        the image); height clamps just the <img> (browsers preserve the
        intrinsic aspect ratio when only one dimension is constrained
        on a replaced element). */ -}}
-<figure class="figure {{ with $align }}figure--align-{{ . }}{{ end }}"{{ with $width }} style="max-width: {{ . | safeCSS }}"{{ end }}>
+<figure class="figure {{ with $align }}figure--align-{{ . }}{{ end }}"{{ with $width }} style="max-width: {{ . | safeCSS }}"{{ end }}{{ with $tall }} data-tall="{{ . }}"{{ end }}>
   <div class="figure__inner">
     <img src="{{ $url | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ with $height }} style="max-height: {{ . | safeCSS }}"{{ end }}>
   </div>
