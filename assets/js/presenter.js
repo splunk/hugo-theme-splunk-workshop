@@ -17,7 +17,7 @@ function applyMode(on, persist = true) {
   const t = document.querySelector(".presenter-toggle");
   if (t) {
     t.setAttribute("aria-pressed", on ? "true" : "false");
-    t.title = on ? "Presenter mode is ON — click to hide notes" : "Presenter mode is OFF — click to show notes";
+    t.title = on ? "Hide presenter notes (or press P twice)" : "Show presenter notes (or press P twice)";
   }
 }
 
@@ -58,6 +58,7 @@ export function initPresenter() {
     const btn = document.createElement("button");
     btn.className = "presenter-toggle";
     btn.type = "button";
+    btn.setAttribute("aria-label", "Presenter notes");
     btn.innerHTML = `<span class="presenter-toggle__dot"></span><span>Presenter</span>`;
     btn.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-presenter") !== "true";

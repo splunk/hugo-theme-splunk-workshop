@@ -332,6 +332,10 @@ pre code { background: transparent !important; padding: 0 !important; border: 0 
 }
 .code-block__expand-btn:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   transform: translateX(-50%) translateY(-1px);
+}
+.code-block__expand-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }

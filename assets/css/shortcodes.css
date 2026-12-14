@@ -1455,16 +1455,25 @@ pre.file-tree .file-tree__dir-line {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-ink-muted);
+  cursor: pointer;
   z-index: var(--z-presenter);
-  transition: all var(--t-fast) var(--ease);
+  transition: color var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              box-shadow var(--t-fast) var(--ease);
 }
-.presenter-toggle:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.presenter-toggle:hover { color: var(--color-accent-text); border-color: var(--color-accent); }
+.presenter-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .presenter-toggle svg { width: 0.95rem; height: 0.95rem; }
 [data-presenter="true"] .presenter-toggle {
   background: var(--gradient-accent);
   color: #fff;
   border-color: transparent;
   box-shadow: 0 4px 18px color-mix(in oklab, var(--color-accent) 35%, transparent);
+}
+[data-presenter="true"] .presenter-toggle:hover {
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 22px color-mix(in oklab, var(--color-accent) 45%, transparent);
 }
 .presenter-toggle__dot {
   display: inline-block;

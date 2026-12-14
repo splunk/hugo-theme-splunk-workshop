@@ -44,15 +44,20 @@ export function setMode(mode) {
   applyMode(mode);
 }
 
-function tooltipFor(mode) {
-  if (mode === "auto") return "Theme: auto · click to switch · shift-click to reset";
+function labelFor() {
   const opposite = resolved() === "dark" ? "light" : "dark";
-  return `Switch to ${opposite} mode (shift-click to follow system)`;
+  return `Switch to ${opposite} mode`;
+}
+
+function tooltipFor(mode) {
+  const opposite = resolved() === "dark" ? "light" : "dark";
+  if (mode === "auto") return `Switch to ${opposite} mode (currently following system)`;
+  return `Switch to ${opposite} mode (Shift-click to follow system)`;
 }
 
 function refresh(btn) {
   const mode = getMode();
-  btn.setAttribute("aria-label", tooltipFor(mode));
+  btn.setAttribute("aria-label", labelFor());
   btn.setAttribute("title", tooltipFor(mode));
   btn.dataset.themeMode = mode;            // exposes mode for CSS targeting
 }

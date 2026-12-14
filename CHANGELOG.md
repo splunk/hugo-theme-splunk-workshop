@@ -5,6 +5,13 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.37] - 2026-12-14
+
+### Fixed
+
+- **Clearer loading, empty, and error states across interactive controls.** Search shows a loading state while fetching the index, retries cleanly after network errors, and echoes unmatched queries in a live region. Browse filtering adds a **Clear filter** recovery button when nothing matches. Slide decks show loading feedback (`aria-busy`) and an inline alert if Reveal.js fails to load. Code-copy fallbacks show `Ctrl+C` or `⌘C` by platform and reset automatically.
+- **Accessible labels, focus rings, and hover contrast.** Fixed the active presenter pill hover turning text magenta on magenta; updated theme-toggle tooltips and labels to describe the target mode; synced the mobile menu button between open and close labels; restored focus on keyboard-shortcuts close and added `⌘K`/`Ctrl+K` to the shortcuts list; switched `"Show more"` to `"Show full code"` with AA hover contrast; and hid the alias page’s **Old URL** row when JavaScript is disabled.
+
 ## [0.13.36] - 2026-12-11
 
 ### Fixed

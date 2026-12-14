@@ -877,11 +877,13 @@ a:focus-visible .link-ext { opacity: 1; transform: translate(2px, -2px); }
 }
 
 .site-search__empty {
-  padding: 2rem 1rem;
+  padding: 2rem 1.25rem;
   text-align: center;
+  text-wrap: balance;
   color: var(--color-ink-muted);
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 /* Empty-query browse state — category dividers + a hint line, plus the
@@ -1063,7 +1065,7 @@ a:focus-visible .link-ext { opacity: 1; transform: translate(2px, -2px); }
 }
 .kbd-help__list > div {
   display: grid;
-  grid-template-columns: minmax(7rem, auto) 1fr;
+  grid-template-columns: minmax(8.5rem, auto) 1fr;
   align-items: center;
   gap: 0.25rem 1rem;
 }
@@ -1073,12 +1075,20 @@ a:focus-visible .link-ext { opacity: 1; transform: translate(2px, -2px); }
   gap: 0.3rem;
   flex-wrap: wrap;
 }
+.kbd-help__sep {
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
 .kbd-help__list dd {
   margin: 0;
   color: var(--color-ink-muted);
   font-size: 0.93rem;
 }
 .kbd-help__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -1091,7 +1101,9 @@ a:focus-visible .link-ext { opacity: 1; transform: translate(2px, -2px); }
   cursor: pointer;
   transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
+.kbd-help__close kbd { text-transform: none; letter-spacing: 0; }
 .kbd-help__close:hover { color: var(--color-ink); border-color: var(--color-border-strong); }
+.kbd-help__close:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 /* `P P` (presenter toggle) — facilitator-only, hidden unless presenter
    mode is active. Selector specificity (0,2,0) beats the parent grid

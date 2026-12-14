@@ -12,12 +12,15 @@ export function initBrowse() {
   const cats = Array.from(document.querySelectorAll("[data-browse-cat]"));
   const recent = document.querySelector("[data-browse-recent]");
   const empty = document.querySelector("[data-browse-empty]");
+  const emptyMsg = document.querySelector("[data-browse-empty-msg]");
+  const clearBtn = document.querySelector("[data-browse-clear]");
 
   // Cache each row's searchable text once.
   const haystacks = new Map(rows.map((r) => [r, r.textContent.toLowerCase()]));
 
   const apply = () => {
-    const q = input.value.trim().toLowerCase();
+    const raw = input.value.trim();
+    const q = raw.toLowerCase();
     let anyVisible = false;
 
     rows.forEach((r) => {
@@ -33,8 +36,20 @@ export function initBrowse() {
     });
 
     if (recent) recent.hidden = q.length > 0;
-    if (empty) empty.hidden = anyVisible;
+    if (empty) {
+      empty.hidden = anyVisible;
+      if (!anyVisible && emptyMsg && raw) {
+        emptyMsg.textContent = `No workshops match "${raw}".`;
+      }
+    }
   };
 
   input.addEventListener("input", apply);
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      apply();
+      input.focus();
+    });
+  }
 }

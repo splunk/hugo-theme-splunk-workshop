@@ -68,6 +68,12 @@
   margin: 0;
   color: var(--color-ink);
 }
+.slides-card__error {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--color-accent-text);
+}
 .slides-card__cta {
   display: inline-flex;
   align-items: center;
@@ -94,6 +100,12 @@
 .slides-card__cta:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+.slides-card__cta[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
 }
 .slides-card__play { width: 0.85rem; height: 0.85rem; }
 

@@ -16,9 +16,11 @@ export function initMobileNav() {
     .map((sel) => document.querySelector(sel))
     .filter(Boolean);
 
+  const openLabel = btn.getAttribute("aria-label") || "Open menu";
   const sync = () => {
     const open = sidebar.classList.contains("is-open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : openLabel);
     const trap = open && overlayBreakpoint.matches;
     inertTargets.forEach((el) => { el.inert = trap; });
   };

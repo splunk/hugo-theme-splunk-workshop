@@ -26,24 +26,27 @@ function markHintSeen() {
 
 // Help overlay — built lazily on first `?` press, then reused.
 let helpEl = null;
+let lastHelpTrigger = null;
 
 function buildHelp() {
   const root = document.createElement("div");
   root.className = "kbd-help";
   root.setAttribute("hidden", "");
+  const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  const searchChord = isApple ? "<kbd>&#8984;K</kbd>" : "<kbd>Ctrl</kbd>+<kbd>K</kbd>";
   root.innerHTML = `
     <div class="kbd-help__panel" role="dialog" aria-modal="true" aria-labelledby="kbd-help-title">
       <h2 id="kbd-help-title" class="kbd-help__title">Keyboard shortcuts</h2>
       <dl class="kbd-help__list">
         <div><dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>Previous / next page</dd></div>
-        <div><dt><kbd>/</kbd></dt><dd>Open search</dd></div>
+        <div><dt><kbd>/</kbd> <span class="kbd-help__sep">or</span> ${searchChord}</dt><dd>Open search</dd></div>
         <div><dt><kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>Navigate search results</dd></div>
         <div><dt><kbd>Enter</kbd></dt><dd>Open selected search result</dd></div>
-        <div><dt><kbd>Esc</kbd></dt><dd>Close any modal or menu</dd></div>
-        <div class="kbd-help__row--presenter"><dt><kbd>P</kbd> <kbd>P</kbd></dt><dd>Toggle presenter mode (double-tap)</dd></div>
-        <div><dt><kbd>?</kbd></dt><dd>Show this dialog</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close open modal or menu</dd></div>
+        <div class="kbd-help__row--presenter"><dt><kbd>P</kbd> <kbd>P</kbd></dt><dd>Toggle presenter notes (press twice)</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Show keyboard shortcuts</dd></div>
       </dl>
-      <button type="button" class="kbd-help__close" aria-label="Close">Close (Esc)</button>
+      <button type="button" class="kbd-help__close">Close <kbd>Esc</kbd></button>
     </div>`;
   // Click outside the panel closes
   root.addEventListener("click", (e) => {
@@ -58,9 +61,10 @@ function isHelpOpen() {
   return helpEl && !helpEl.hasAttribute("hidden");
 }
 
-function openHelp() {
+function openHelp(trigger) {
   if (!helpEl) helpEl = buildHelp();
   if (isHelpOpen()) return;
+  lastHelpTrigger = trigger || document.activeElement;
   helpEl.removeAttribute("hidden");
   lock();
   // Focus the close button so Esc / Enter immediately work for keyboard users
@@ -71,6 +75,10 @@ function closeHelp() {
   if (!isHelpOpen()) return;
   helpEl.setAttribute("hidden", "");
   unlock();
+  if (lastHelpTrigger && typeof lastHelpTrigger.focus === "function") {
+    lastHelpTrigger.focus();
+  }
+  lastHelpTrigger = null;
 }
 
 export function initKeyboardNav() {
@@ -81,7 +89,7 @@ export function initKeyboardNav() {
   // First-time visitors don't know to press a key; the button teaches the
   // affordance and then the modal itself shows the shortcut alongside.
   const helpTrigger = document.querySelector("[data-kbd-help-trigger]");
-  if (helpTrigger) helpTrigger.addEventListener("click", openHelp);
+  if (helpTrigger) helpTrigger.addEventListener("click", () => openHelp(helpTrigger));
 
   document.addEventListener("keydown", (e) => {
     // Esc closes the help overlay even when modals/typing checks would block.

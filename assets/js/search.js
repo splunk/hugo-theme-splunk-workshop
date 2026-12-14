@@ -16,10 +16,12 @@ import { lock, unlock } from "./scroll-lock.js";
 let INDEX = null;
 let WORKSHOPS = [];
 let INDEX_LOADING = null;
+let INDEX_FAILED = false;
 
 async function loadIndex() {
   if (INDEX) return INDEX;
   if (INDEX_LOADING) return INDEX_LOADING;
+  INDEX_FAILED = false;
   // Read the index URL from the meta tag Hugo emits — it accounts for the
   // site's baseURL (subpath included) AND the active language under
   // `defaultContentLanguageInSubdir`. The `/index.json` fallback only fires
@@ -29,7 +31,10 @@ async function loadIndex() {
   const url = document.querySelector('meta[name="search-index-url"]')?.content
               || "/index.json";
   INDEX_LOADING = fetch(url, { credentials: "same-origin" })
-    .then(r => r.ok ? r.json() : {})
+    .then(r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
     .then(data => {
       // New shape: { pages, workshops }. Old shape: a bare array (= pages).
       if (Array.isArray(data)) { INDEX = data; WORKSHOPS = []; }
@@ -39,7 +44,11 @@ async function loadIndex() {
       }
       return INDEX;
     })
-    .catch(() => { INDEX = []; WORKSHOPS = []; return INDEX; });
+    .catch(() => {
+      INDEX_FAILED = true;
+      INDEX_LOADING = null;
+      return null;
+    });
   return INDEX_LOADING;
 }
 
@@ -139,14 +148,14 @@ function buildModal() {
     <div class="site-search__panel">
       <div class="site-search__input-row">
         <svg class="site-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input class="site-search__input" type="search" placeholder="Search workshops…" aria-label="Search" role="combobox" aria-controls="site-search-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off" spellcheck="false">
+        <input class="site-search__input" type="search" placeholder="Search workshops…" aria-label="Search workshops" role="combobox" aria-controls="site-search-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off" spellcheck="false">
         <kbd class="site-search__esc">esc</kbd>
       </div>
       <ul class="site-search__results" id="site-search-results" role="listbox" aria-label="Search results"></ul>
-      <p class="site-search__empty" hidden>No matches</p>
+      <p class="site-search__empty" role="status" aria-live="polite" hidden></p>
       <div class="site-search__footer">
         <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate</span>
-        <span><kbd>&crarr;</kbd> select</span>
+        <span><kbd>&crarr;</kbd> open</span>
         <span><kbd>esc</kbd> close</span>
       </div>
     </div>`;
@@ -177,9 +186,23 @@ export function initSearch() {
       modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
     }
     lastTrigger = trigger || document.activeElement;
-    // Once the index resolves, render the browse-all list if the user
-    // hasn't started typing — the empty state is a workshop directory.
-    loadIndex().then(() => { if (isOpen && !input.value.trim()) renderEmptyState(); });
+    if (!INDEX) {
+      results.innerHTML = "";
+      empty.textContent = "Loading search index…";
+      empty.hidden = false;
+    }
+    // Once the index resolves, render the active query or the browse-all list.
+    loadIndex().then(() => {
+      if (!isOpen) return;
+      if (INDEX_FAILED) {
+        results.innerHTML = "";
+        empty.textContent = "Search couldn't load. Check your connection and reopen search to retry.";
+        empty.hidden = false;
+        return;
+      }
+      if (input.value.trim()) onQuery(input.value);
+      else renderEmptyState();
+    });
     modal.classList.add("is-open");
     input.setAttribute("aria-expanded", "true");
     lock();
@@ -221,9 +244,21 @@ export function initSearch() {
   // collections (categories), one per row, as a jump-to-area shortcut.
   // Reuses `.site-search__result` so arrow-key nav + Enter work unchanged.
   const renderEmptyState = () => {
+    if (INDEX_FAILED) {
+      results.innerHTML = "";
+      empty.textContent = "Search couldn't load. Check your connection and reopen search to retry.";
+      empty.hidden = false;
+      return;
+    }
+    if (!INDEX) {
+      results.innerHTML = "";
+      empty.textContent = "Loading search index…";
+      empty.hidden = false;
+      return;
+    }
     empty.hidden = true;
     if (!WORKSHOPS.length) { results.innerHTML = ""; return; }
-    let html = `<li class="site-search__hint" role="presentation">Browse all areas — type to search every page</li>`;
+    let html = `<li class="site-search__hint" role="presentation">Workshop categories — type to search every page</li>`;
     WORKSHOPS.forEach((w, i) => {
       const badge = isRecent(w.lastmod)
         ? `<span class="site-search__badge site-search__badge--updated">Updated</span>` : "";
@@ -246,9 +281,22 @@ export function initSearch() {
   const onQuery = (q) => {
     const terms = tokenize(q);
     if (!q.trim()) { renderEmptyState(); return; }
+    if (INDEX_FAILED) {
+      results.innerHTML = "";
+      empty.textContent = "Search couldn't load. Check your connection and reopen search to retry.";
+      empty.hidden = false;
+      return;
+    }
+    if (!INDEX) {
+      results.innerHTML = "";
+      empty.textContent = "Loading search index…";
+      empty.hidden = false;
+      return;
+    }
     lastResults = search(q);
     if (!lastResults.length) {
       results.innerHTML = "";
+      empty.textContent = `No workshops or pages match "${q.trim()}". Try a shorter or broader term.`;
       empty.hidden = false;
       return;
     }

@@ -163,9 +163,9 @@
       <p class="alias-lead">You followed an older URL. Please update your bookmark to this page's current address.</p>
 
       <section class="alias-urls" aria-label="Old and new URL">
-        <div class="alias-row">
+        <div class="alias-row" data-alias-old-row hidden>
           <p class="alias-key">Old URL</p>
-          <p class="alias-value" data-alias-old-url>Loading…</p>
+          <p class="alias-value" data-alias-old-url></p>
         </div>
         <div class="alias-row">
           <p class="alias-key">New URL</p>
@@ -182,9 +182,11 @@
 
   <script>
     (function () {
+      var oldRow = document.querySelector("[data-alias-old-row]");
       var oldUrl = document.querySelector("[data-alias-old-url]");
-      if (!oldUrl) return;
+      if (!oldRow || !oldUrl) return;
       oldUrl.textContent = location.origin + location.pathname + location.search + location.hash;
+      oldRow.removeAttribute("hidden");
     })();
   </script>
 </body>

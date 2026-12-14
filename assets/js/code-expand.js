@@ -26,7 +26,7 @@ export function initCodeExpand() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "code-block__expand-btn";
-      btn.textContent = "Show more";
+      btn.textContent = "Show full code";
       btn.setAttribute("aria-expanded", "false");
       btn.addEventListener("click", () => {
         block.classList.remove("is-clipped");

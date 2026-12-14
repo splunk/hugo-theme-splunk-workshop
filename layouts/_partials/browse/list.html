@@ -99,7 +99,10 @@
         {{- end }}
       </div>
 
-      <p class="browse__empty" data-browse-empty role="status" aria-live="polite" hidden>{{ i18n "searchEmpty" | default "No matches" }}</p>
+      <div class="browse__empty" data-browse-empty role="status" aria-live="polite" hidden>
+        <p class="browse__empty-msg" data-browse-empty-msg>{{ i18n "searchEmpty" | default "No matches" }}</p>
+        <button type="button" class="browse__clear" data-browse-clear>Clear filter</button>
+      </div>
     </div>
   </div>
 </main>

@@ -103,14 +103,36 @@ async function open(trigger) {
   if (!tpl) { isOpening = false; return; }
   lastTrigger = trigger;
 
+  const card = trigger.closest("[data-slides-card]");
+  const existingErr = card?.querySelector(".slides-card__error");
+  if (existingErr) existingErr.remove();
+
+  const labelSpan = trigger.querySelector("span");
+  const origLabel = labelSpan ? labelSpan.textContent : "";
+  trigger.setAttribute("aria-busy", "true");
+  if (labelSpan) labelSpan.textContent = "Loading presentation…";
+
   try {
     await ensureReveal();
   } catch (err) {
     isOpening = false;
+    trigger.removeAttribute("aria-busy");
+    if (labelSpan) labelSpan.textContent = origLabel;
+    const body = card?.querySelector(".slides-card__body");
+    if (body) {
+      const msg = document.createElement("p");
+      msg.className = "slides-card__error";
+      msg.setAttribute("role", "alert");
+      msg.textContent = "Couldn't load the presentation. Check your connection and try again.";
+      body.appendChild(msg);
+    }
     // eslint-disable-next-line no-console
     console.error(err);
     return;
   }
+
+  trigger.removeAttribute("aria-busy");
+  if (labelSpan) labelSpan.textContent = origLabel;
 
   if (!modal) modal = buildModal();
   const stage = modal.querySelector("[data-slides-stage]");
