@@ -12,7 +12,8 @@
 {{- $page := .page -}}
 {{- $count := .count | default 0 -}}
 {{- $lastmod := .lastmod -}}
-{{- $recentlyUpdated := lt (int (div (now.Sub $lastmod).Hours 24)) 14 -}}
+{{- $hasLastmod := not $lastmod.IsZero -}}
+{{- $recentlyUpdated := and $hasLastmod (lt (int (div (now.Sub $lastmod).Hours 24)) 14) -}}
 <a class="ws-row" href="{{ $page.RelPermalink }}">
   {{- with $page.Params.icon }}
   <span class="ws-row__icon" aria-hidden="true">{{ partial "icon-svg.html" . }}</span>
@@ -29,5 +30,7 @@
     </span>
     {{- end }}
   </span>
+  {{- if $hasLastmod }}
   <span class="ws-row__updated">{{ i18n "updatedLabel" | default "Updated" }} <strong>{{ partial "browse/reltime.html" $lastmod }}</strong></span>
+  {{- end }}
 </a>

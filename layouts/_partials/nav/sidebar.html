@@ -3,7 +3,7 @@
        workshop root (hero / language home / 404 / taxonomy). */ -}}
 {{- $workshop := partialCached "workshop/workshop-root.html" . .RelPermalink -}}
 {{- if $workshop -}}
-<aside id="workshop-sidebar" class="sidebar" aria-label="Workshop navigation" data-workshop-root="{{ $workshop.RelPermalink }}">
+<aside id="workshop-sidebar" class="sidebar" aria-label="{{ i18n "sidebarNav" | default "Workshop chapters" }}" data-workshop-root="{{ $workshop.RelPermalink }}">
   {{- /* "Back to parent" link. Skipped when the workshop root sits directly
          under the language home (nothing meaningful to go back to). */ -}}
   {{- with $workshop.Parent -}}

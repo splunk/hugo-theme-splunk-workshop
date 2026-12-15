@@ -55,8 +55,9 @@ async function loadIndex() {
 // Relative time from a Unix-seconds timestamp (workshop .lastmod). Mirrors
 // the browse/reltime.html partial so the overlay and page agree.
 function relTime(unix) {
-  if (!unix) return "";
+  if (!unix || unix <= 0) return "";
   const days = Math.floor((Date.now() / 1000 - unix) / 86400);
+  if (days < 0) return "";
   if (days < 1) return "today";
   if (days === 1) return "yesterday";
   if (days < 7) return days + " days ago";
@@ -64,7 +65,7 @@ function relTime(unix) {
   if (days < 365) return Math.floor(days / 30) + "mo ago";
   return Math.floor(days / 365) + "y ago";
 }
-const isRecent = (unix) => unix && (Date.now() / 1000 - unix) < 14 * 86400;
+const isRecent = (unix) => unix > 0 && (Date.now() / 1000 - unix) < 14 * 86400;
 
 function tokenize(q) {
   return q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -262,12 +263,16 @@ export function initSearch() {
     WORKSHOPS.forEach((w, i) => {
       const badge = isRecent(w.lastmod)
         ? `<span class="site-search__badge site-search__badge--updated">Updated</span>` : "";
-      const count = w.count ? `${w.count} workshop${w.count === 1 ? "" : "s"} · ` : "";
+      const updated = relTime(w.lastmod);
+      const metaParts = [];
+      if (w.count) metaParts.push(`${w.count} workshop${w.count === 1 ? "" : "s"}`);
+      if (updated) metaParts.push(`updated ${updated}`);
+      const metaLine = metaParts.join(" · ");
       html += `
         <li>
           <a class="site-search__result ${i === 0 ? "is-active" : ""}" href="${w.url}" id="site-search-opt-${i}" role="option" aria-selected="${i === 0 ? "true" : "false"}">
             <span class="site-search__result-title">${escapeHtml(w.title)}${badge}</span>
-            <span class="site-search__result-section">${count}updated ${relTime(w.lastmod)}</span>
+            ${metaLine ? `<span class="site-search__result-section">${metaLine}</span>` : ""}
             ${w.description ? `<span class="site-search__result-desc">${escapeHtml(w.description)}</span>` : ""}
           </a>
         </li>`;

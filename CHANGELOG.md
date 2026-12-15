@@ -5,6 +5,15 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.38] - 2026-12-15
+
+### Fixed
+
+- **Dark-mode active search row highlight.** `.site-search__result.is-active` now gets a subtle magenta-tinted background in dark mode (and a soft hover fill in both themes) instead of blending into the modal surface and leaving only the left border visible.
+- **Zero-`Lastmod` guard.** Local and no-git builds with unset `Lastmod` no longer render `"UPDATED 2027Y AGO"` in search or browse; the timestamp is omitted when zero.
+- **Localization and singular/plural grammar.** Added `i18n` keys for relative timestamps (`relTime*`), browse empty/reset copy (`browseNoMatch`, `clearFilter`), pluralized `categoriesCount` (fixing `1 categorias` / `1 categories`), and `difficultyBeginner`–`difficultyExpert` lookups in `workshop-meta.html`.
+- **Distinct navigation landmarks.** Split the duplicate `"Workshop navigation"` `aria-label` into `sidebarNav` (`"Workshop chapters"`) on the sidebar and `pagerNav` (`"Page navigation"`) on the pager.
+
 ## [0.13.37] - 2026-12-14
 
 ### Fixed

@@ -44,7 +44,9 @@
 {{- range $categories -}}
   {{- range (partialCached "browse/roots-in.html" . .Path) -}}{{- $allRoots = $allRoots | append . -}}{{- end -}}
 {{- end -}}
-{{- $recent := first 3 (sort $allRoots "Lastmod" "desc") -}}
+{{- $recentCandidates := slice -}}
+{{- range $allRoots -}}{{- if not .Lastmod.IsZero -}}{{- $recentCandidates = $recentCandidates | append . -}}{{- end -}}{{- end -}}
+{{- $recent := first 3 (sort $recentCandidates "Lastmod" "desc") -}}
 
 <main>
   <div class="page page--narrow">
@@ -52,7 +54,9 @@
       <div class="browse__head">
         <div class="browse__title-row">
           <h1 class="browse__title">{{ .Title | markdownify }}</h1>
-          <span class="browse__count">{{ i18n "browseCount" (dict "Workshops" (len $allRoots) "Categories" (len $categories)) | default (printf "%d workshops · %d categories" (len $allRoots) (len $categories)) }}</span>
+          {{- $wCount := i18n "workshopsCount" (dict "Count" (len $allRoots)) | default (printf "%d workshops" (len $allRoots)) -}}
+          {{- $cCount := i18n "categoriesCount" (dict "Count" (len $categories)) | default (printf "%d categories" (len $categories)) -}}
+          <span class="browse__count">{{ $wCount }} · {{ $cCount }}</span>
         </div>
         {{- with .Content }}<div class="browse__intro">{{ . }}</div>{{ end }}
         <label class="browse__filter">
@@ -100,8 +104,8 @@
       </div>
 
       <div class="browse__empty" data-browse-empty role="status" aria-live="polite" hidden>
-        <p class="browse__empty-msg" data-browse-empty-msg>{{ i18n "searchEmpty" | default "No matches" }}</p>
-        <button type="button" class="browse__clear" data-browse-clear>Clear filter</button>
+        <p class="browse__empty-msg" data-browse-empty-msg data-no-match-tpl="{{ i18n "browseNoMatch" | default `No workshops match "{query}".` }}">{{ i18n "searchEmpty" | default "No matches" }}</p>
+        <button type="button" class="browse__clear" data-browse-clear>{{ i18n "clearFilter" | default "Clear filter" }}</button>
       </div>
     </div>
   </div>

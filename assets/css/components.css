@@ -845,11 +845,21 @@ a:focus-visible .link-ext { opacity: 1; transform: translate(2px, -2px); }
   color: var(--color-ink);
   text-decoration: none;
   border-left: 3px solid transparent;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.site-search__result:hover {
+  background: var(--color-surface);
 }
 .site-search__result.is-active {
   background: var(--color-surface);
   border-left-color: var(--color-accent);
   color: var(--color-ink);
+}
+[data-theme="dark"] .site-search__result:hover {
+  background: color-mix(in oklab, var(--color-ink) 5%, var(--color-paper));
+}
+[data-theme="dark"] .site-search__result.is-active {
+  background: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper));
 }
 .site-search__result-title {
   font-family: var(--font-display);

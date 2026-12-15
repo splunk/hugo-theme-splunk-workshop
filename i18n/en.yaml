@@ -34,12 +34,38 @@
   translation: "New"                   # browse row — opt-in `new = true` badge
 - id: browseFilter
   translation: "Filter workshops by name, topic, or difficulty…"
+- id: clearFilter
+  translation: "Clear filter"
+- id: browseNoMatch
+  translation: 'No workshops match "{query}".'
 - id: browseCount
   translation: "{{ .Workshops }} workshops · {{ .Categories }} categories"
 - id: workshopsCount
   translation:
     one: "{{ .Count }} workshop"
     other: "{{ .Count }} workshops"
+- id: categoriesCount
+  translation:
+    one: "{{ .Count }} category"
+    other: "{{ .Count }} categories"
+- id: relTimeToday
+  translation: "today"
+- id: relTimeYesterday
+  translation: "yesterday"
+- id: relTimeDaysAgo
+  translation:
+    one: "{{ .Count }} day ago"
+    other: "{{ .Count }} days ago"
+- id: relTimeWeeksAgo
+  translation: "{{ .Count }}w ago"
+- id: relTimeMonthsAgo
+  translation: "{{ .Count }}mo ago"
+- id: relTimeYearsAgo
+  translation: "{{ .Count }}y ago"
+- id: sidebarNav
+  translation: "Workshop chapters"
+- id: pagerNav
+  translation: "Page navigation"
 - id: pagesCount
   translation:
     one: "{{ .Count }} page"

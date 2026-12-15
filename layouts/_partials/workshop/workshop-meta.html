@@ -28,9 +28,14 @@
     </span>
   {{ end }}
   {{ with $params.difficulty }}
+    {{- $knownDiffs := slice "beginner" "easy" "intermediate" "advanced" "expert" -}}
+    {{- $diffLabel := . | title -}}
+    {{- if in $knownDiffs (lower .) -}}
+      {{- $diffLabel = i18n (printf "difficulty%s" (. | title)) | default $diffLabel -}}
+    {{- end -}}
     <span class="workshop-meta__item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      <strong>{{ . | title }}</strong>
+      <strong>{{ $diffLabel }}</strong>
     </span>
   {{ end }}
   {{ if gt $nAuthors 0 }}

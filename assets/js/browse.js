@@ -39,7 +39,8 @@ export function initBrowse() {
     if (empty) {
       empty.hidden = anyVisible;
       if (!anyVisible && emptyMsg && raw) {
-        emptyMsg.textContent = `No workshops match "${raw}".`;
+        const tpl = emptyMsg.dataset.noMatchTpl || 'No workshops match "{query}".';
+        emptyMsg.textContent = tpl.replace("{query}", raw);
       }
     }
   };

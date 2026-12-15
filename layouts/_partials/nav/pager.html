@@ -43,7 +43,7 @@
 {{- $cls := "pager" -}}
 {{- if and $prev (not $next) }}{{ $cls = "pager pager--end" }}{{ end -}}
 {{- if and $next (not $prev) }}{{ $cls = "pager pager--start" }}{{ end -}}
-<nav class="{{ $cls }}" aria-label="Workshop navigation">
+<nav class="{{ $cls }}" aria-label="{{ i18n "pagerNav" | default "Page navigation" }}">
   {{ with $prev }}
     <a class="pager__btn pager__btn--prev" href="{{ .url }}" rel="prev">
       <span class="pager__label">{{ i18n "previous" }}</span>

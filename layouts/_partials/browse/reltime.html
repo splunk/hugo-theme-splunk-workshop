@@ -6,12 +6,13 @@
 
   Usage:  {{ partial "browse/reltime.html" .Lastmod }}
 */ -}}
+{{- if .IsZero -}}{{- return -}}{{- end -}}
 {{- $hours := (now.Sub .).Hours -}}
 {{- $days := int (div $hours 24) -}}
-{{- if lt $days 1 -}}today
-{{- else if eq $days 1 -}}yesterday
-{{- else if lt $days 7 -}}{{ $days }} days ago
-{{- else if lt $days 30 -}}{{ int (div $days 7) }}w ago
-{{- else if lt $days 365 -}}{{ int (div $days 30) }}mo ago
-{{- else -}}{{ int (div $days 365) }}y ago
+{{- if lt $days 1 -}}{{ i18n "relTimeToday" | default "today" }}
+{{- else if eq $days 1 -}}{{ i18n "relTimeYesterday" | default "yesterday" }}
+{{- else if lt $days 7 -}}{{ i18n "relTimeDaysAgo" (dict "Count" $days) | default (printf "%d days ago" $days) }}
+{{- else if lt $days 30 -}}{{- $w := int (div $days 7) -}}{{ i18n "relTimeWeeksAgo" (dict "Count" $w) | default (printf "%dw ago" $w) }}
+{{- else if lt $days 365 -}}{{- $m := int (div $days 30) -}}{{ i18n "relTimeMonthsAgo" (dict "Count" $m) | default (printf "%dmo ago" $m) }}
+{{- else -}}{{- $y := int (div $days 365) -}}{{ i18n "relTimeYearsAgo" (dict "Count" $y) | default (printf "%dy ago" $y) }}
 {{- end -}}

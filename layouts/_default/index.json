@@ -60,11 +60,13 @@
   {{- $roots := partialCached "browse/roots-in.html" $cat $cat.Path -}}
   {{- $latest := $cat.Lastmod -}}
   {{- range $roots -}}{{- if .Lastmod.After $latest }}{{ $latest = .Lastmod }}{{ end -}}{{- end -}}
+  {{- $lastmodUnix := 0 -}}
+  {{- if not $latest.IsZero }}{{ $lastmodUnix = $latest.Unix }}{{ end -}}
   {{- $ws := dict
     "title"       ($cat.LinkTitle | markdownify | plainify | htmlUnescape)
     "description" ($cat.Description | plainify | htmlUnescape)
     "url"         $cat.RelPermalink
-    "lastmod"     $latest.Unix
+    "lastmod"     $lastmodUnix
     "icon"        ($cat.Params.icon | default "")
     "count"       (len $roots)
   -}}
