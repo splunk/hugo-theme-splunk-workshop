@@ -29,7 +29,7 @@ Three ways to open the search modal:
 
 | Trigger | Detail |
 | --- | --- |
-| Click the search pill in the header | The "Search workshops…" button with the `/` keyboard hint |
+| Click the search icon in the header | Opens the search modal |
 | Press `/` | Anywhere on the site (except inside an input) |
 | Press `⌘K` (Mac) or `Ctrl+K` | The "macOS Spotlight" convention |
 
@@ -38,6 +38,8 @@ Inside the modal:
 - `↑` / `↓` — navigate results
 - `Enter` — open the highlighted result
 - `Esc` — close
+
+When the query is empty, the modal lists top-level workshop categories from `index.json` so visitors can jump straight to a section. While the index is fetching, a loading state is shown and any query typed in flight runs as soon as the index resolves; if the fetch fails, the modal shows an error message and retries on reopen.
 
 ## Required Hugo config
 
@@ -54,7 +56,7 @@ Without `JSON` in `home`, no `index.json` is emitted and the search returns no r
 
 ## What gets indexed
 
-The index template `layouts/_default/index.json` includes every page where `Params.hidden` is not `true`. Each entry has:
+The index template `layouts/_default/index.json` emits `{ "pages": [...], "workshops": [...] }`. `pages` includes every regular page where `Params.hidden` is not `true`; `workshops` lists top-level categories with their workshop count and latest git `Lastmod` (omitted when zero on no-git builds). Each page entry has:
 
 ```json
 {

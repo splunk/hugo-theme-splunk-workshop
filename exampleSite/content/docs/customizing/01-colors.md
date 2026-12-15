@@ -90,6 +90,10 @@ Every light token has a `…Dark` counterpart that takes effect when `data-theme
 | `colorBorderDark` | `#1F2C44` |
 | `colorBorderStrongDark` | `#2A3A56` |
 
+## Modal scrims and shadows
+
+`--color-scrim`, `--color-scrim-strong`, and `--color-shadow` are derived from `--canvas-from-dark` rather than `--color-ink`, so modal backdrops (lightbox, search, keyboard shortcuts) and drop shadows stay dark in dark mode instead of inverting to a bright sheet.
+
 ## Code-block surfaces
 
 Fenced code blocks render inside a chrome with a header bar (language label or `file=…` attribute, plus the Copy button) over the highlighted body. Each surface is its own param so you can match the rest of your design.

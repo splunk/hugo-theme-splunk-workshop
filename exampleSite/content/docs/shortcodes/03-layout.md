@@ -162,6 +162,8 @@ Paste output from the `tree` command directly. Lines containing `/` are highligh
 
 Pass `width=` (e.g. `width="320px"`, `width="50%"`) to clamp the whole figure, or `height=` to clamp just the image vertically. Either dimension accepts any CSS length (`px`, `rem`, `%`, `vh`, …); with only one set, the browser preserves the image's intrinsic aspect ratio. Setting both pins the image inside a fixed box without distortion.
 
+**Tall portrait screenshots.** Any markdown, `image`, or `figure` screenshot taller than a `1.35:1` ratio (and over `900px` tall) automatically collapses inline to `520px` with a bottom fade and a **Show full screenshot / Collapse screenshot** toggle. Clicking a tall image opens the lightbox in top-aligned vertical scroll mode at readable width (`max-width: 960px`) with a **Fit to screen / Actual width** toggle, instead of shrinking it to `90vh`. Pass `tall="false"` on `{{</* image */>}}` or `{{</* figure */>}}` to opt out, or `tall="true"` to force the curtain on a shorter portrait image. Print stylesheets always render the full image unclipped.
+
 ### `figure` alias
 
 Hugo's built-in shortcode name is `figure`, and content from other Hugo themes often uses it. The theme ships a `figure` shim that maps Hugo's standard figure args onto the same `<figure>` markup `image` produces, so migrated content renders without rewrites:
@@ -170,7 +172,7 @@ Hugo's built-in shortcode name is `figure`, and content from other Hugo themes o
 {{</* figure src="dashboard.png" alt="Dashboard" title="Fig 1" caption="A short note." */>}}
 ```
 
-`figure` accepts `src`, `alt`, `caption`, `title` (rendered as a bold lead-in to the caption), and `align`. `width=` and `height=` are **`image`-only** — content that needs explicit sizing should use `image` instead. Prefer `image` for new content; `figure` is the compatibility surface for relearn / stock-Hugo migrations.
+`figure` accepts `src`, `alt`, `caption`, `title` (rendered as a bold lead-in to the caption), `align`, and `tall`. `width=` and `height=` are **`image`-only** — content that needs explicit sizing should use `image` instead. Prefer `image` for new content; `figure` is the compatibility surface for relearn / stock-Hugo migrations.
 
 ## Badges
 

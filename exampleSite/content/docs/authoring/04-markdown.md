@@ -43,7 +43,7 @@ The theme uses Hugo render hooks (in `layouts/_default/_markup/`) to customise f
 
 ### Images
 
-Wrapped in a zoomable `<figure>` with an optional caption (the markdown image's *title* attribute). Capped at the prose-column width with click-to-zoom into a lightbox. See [Image shortcode](/docs/shortcodes/03-layout/#image-with-caption--zoom) for the `{{</* image */>}}` shortcode equivalent with explicit args.
+Wrapped in a zoomable `<figure>` with an optional caption (the markdown image's *title* attribute). Capped at the prose-column width with click-to-zoom into a lightbox. Tall portrait screenshots (`> 1.35:1` ratio and `> 900px` tall) automatically collapse inline with a **Show full screenshot** toggle and scroll at readable width inside the lightbox. See [Image shortcode](/docs/shortcodes/03-layout/#image-with-caption--zoom) for the `{{</* image */>}}` shortcode equivalent with explicit args (including `tall="false"` to opt out).
 
 ### Headings
 

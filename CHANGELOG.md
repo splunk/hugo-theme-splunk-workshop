@@ -5,6 +5,12 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.39] - 2026-12-15
+
+### Docs
+
+- **Updated theme documentation for `v0.13.31`–`v0.13.38`.** Documented the new `i18n` keys (browse, relative time, landmarks, `reportIssue`, and automatic difficulty lookup), the tall-screenshot auto-curtain and `tall="false"` / `tall="true"` args, the search modal's category empty state and `{ pages, workshops }` index shape, and the non-inverting modal scrim/shadow tokens.
+
 ## [0.13.38] - 2026-12-15
 
 ### Fixed
