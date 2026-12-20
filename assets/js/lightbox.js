@@ -2,6 +2,7 @@
 // scrollable 1:1 lightbox mode for tall portrait screenshots.
 
 import { lock, unlock } from "./scroll-lock.js";
+import { t } from "./i18n.js";
 
 const TALL_RATIO = 1.35;
 const TALL_MIN_NATURAL_H = 900;
@@ -29,16 +30,19 @@ function attachTallCurtain(fig, img) {
     curtain.className = "figure__curtain";
     curtain.innerHTML = `
       <button type="button" class="figure__toggle" aria-expanded="false">
-        <span class="figure__toggle-label">Show full screenshot</span>
+        <span class="figure__toggle-label"></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>`;
     const btn = curtain.querySelector(".figure__toggle");
     const label = curtain.querySelector(".figure__toggle-label");
+    const showLabel = t("showFullScreenshot", "Show full screenshot");
+    const hideLabel = t("collapseScreenshot", "Collapse screenshot");
+    label.textContent = showLabel;
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const expanded = fig.classList.toggle("is-expanded");
       btn.setAttribute("aria-expanded", String(expanded));
-      label.textContent = expanded ? "Collapse screenshot" : "Show full screenshot";
+      label.textContent = expanded ? hideLabel : showLabel;
     });
     inner.appendChild(curtain);
   };
@@ -57,16 +61,18 @@ export function initLightbox() {
     box.className = "lightbox";
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-label", "Image preview");
+    box.setAttribute("aria-label", t("imagePreview", "Image preview"));
     box.setAttribute("tabindex", "-1");
     box.innerHTML = `
       <div class="lightbox__bar">
-        <button type="button" class="lightbox__mode">Fit to screen</button>
-        <button type="button" class="lightbox__close" aria-label="Close image preview">
+        <button type="button" class="lightbox__mode"></button>
+        <button type="button" class="lightbox__close">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
         </button>
       </div>
       <img alt="">`;
+    box.querySelector(".lightbox__mode").textContent = t("fitToScreen", "Fit to screen");
+    box.querySelector(".lightbox__close").setAttribute("aria-label", t("closeImagePreview", "Close image preview"));
     document.body.appendChild(box);
   }
   const img = box.querySelector("img");
@@ -96,7 +102,7 @@ export function initLightbox() {
       (src.naturalHeight > src.naturalWidth * 1.25 || src.naturalHeight > window.innerHeight * 1.4);
     box.classList.toggle("is-tall", isTall);
     box.classList.remove("is-fit");
-    modeBtn.textContent = "Fit to screen";
+    modeBtn.textContent = t("fitToScreen", "Fit to screen");
     box.classList.add("is-open");
     box.scrollTop = 0;
     lock();
@@ -123,7 +129,7 @@ export function initLightbox() {
     src.style.cursor = "zoom-in";
     src.setAttribute("tabindex", "0");
     src.setAttribute("role", "button");
-    src.setAttribute("aria-label", `Open image preview${src.alt ? ": " + src.alt : ""}`);
+    src.setAttribute("aria-label", `${t("openImagePreview", "Open image preview")}${src.alt ? ": " + src.alt : ""}`);
     src.addEventListener("click", () => open(src));
     src.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(src); }
@@ -133,7 +139,7 @@ export function initLightbox() {
   modeBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     const fit = box.classList.toggle("is-fit");
-    modeBtn.textContent = fit ? "Actual width" : "Fit to screen";
+    modeBtn.textContent = fit ? t("actualWidth", "Actual width") : t("fitToScreen", "Fit to screen");
     box.scrollTop = 0;
   });
 

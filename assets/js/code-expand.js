@@ -4,6 +4,8 @@
 // config blocks; this keeps them from dominating the page while still being
 // one click away.
 
+import { t } from "./i18n.js";
+
 const THRESHOLD_PX = 380; // ≈ 22 lines at the default mono size
 
 export function initCodeExpand() {
@@ -26,7 +28,7 @@ export function initCodeExpand() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "code-block__expand-btn";
-      btn.textContent = "Show full code";
+      btn.textContent = t("showFullCode", "Show full code");
       btn.setAttribute("aria-expanded", "false");
       btn.addEventListener("click", () => {
         block.classList.remove("is-clipped");

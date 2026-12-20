@@ -4,6 +4,8 @@
 // `?presenter=1` has been used in this browser profile at least once.
 // After that one-time unlock, presenter mode preference persists locally.
 
+import { t } from "./i18n.js";
+
 const KEY = "splunk-workshop-presenter";
 const KEY_UNLOCK = "splunk-workshop-presenter-unlocked";
 
@@ -14,10 +16,12 @@ function applyMode(on, persist = true) {
       localStorage.setItem(KEY, on ? "1" : "0");
     } catch {}
   }
-  const t = document.querySelector(".presenter-toggle");
-  if (t) {
-    t.setAttribute("aria-pressed", on ? "true" : "false");
-    t.title = on ? "Hide presenter notes (or press P twice)" : "Show presenter notes (or press P twice)";
+  const tBtn = document.querySelector(".presenter-toggle");
+  if (tBtn) {
+    tBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    tBtn.title = on
+      ? t("presenterHide", "Hide presenter notes (or press P twice)")
+      : t("presenterShow", "Show presenter notes (or press P twice)");
   }
 }
 
@@ -58,8 +62,12 @@ export function initPresenter() {
     const btn = document.createElement("button");
     btn.className = "presenter-toggle";
     btn.type = "button";
-    btn.setAttribute("aria-label", "Presenter notes");
-    btn.innerHTML = `<span class="presenter-toggle__dot"></span><span>Presenter</span>`;
+    btn.setAttribute("aria-label", t("presenterNotes", "Presenter notes"));
+    const dot = document.createElement("span");
+    dot.className = "presenter-toggle__dot";
+    const lbl = document.createElement("span");
+    lbl.textContent = t("presenterLabel", "Presenter");
+    btn.append(dot, lbl);
     btn.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-presenter") !== "true";
       applyMode(next, true);

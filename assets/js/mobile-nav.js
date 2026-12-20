@@ -1,5 +1,7 @@
 // Mobile sidebar toggle.
 
+import { t } from "./i18n.js";
+
 export function initMobileNav() {
   const btn = document.querySelector("[data-menu-btn]");
   const sidebar = document.querySelector(".sidebar");
@@ -17,10 +19,11 @@ export function initMobileNav() {
     .filter(Boolean);
 
   const openLabel = btn.getAttribute("aria-label") || "Open menu";
+  const closeLabel = t("closeMenu", "Close menu");
   const sync = () => {
     const open = sidebar.classList.contains("is-open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.setAttribute("aria-label", open ? "Close menu" : openLabel);
+    btn.setAttribute("aria-label", open ? closeLabel : openLabel);
     const trap = open && overlayBreakpoint.matches;
     inertTargets.forEach((el) => { el.inert = trap; });
   };

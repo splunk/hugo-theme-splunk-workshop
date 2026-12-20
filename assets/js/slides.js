@@ -8,6 +8,7 @@
 // serves a modified file the browser refuses to apply it.
 
 import { lock, unlock } from "./scroll-lock.js";
+import { t } from "./i18n.js";
 
 const REVEAL_VERSION = "6.0.1";
 const REVEAL_BASE = `https://cdn.jsdelivr.net/npm/reveal.js@${REVEAL_VERSION}/dist`;
@@ -75,13 +76,14 @@ function buildModal() {
   root.className = "slides-overlay";
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-modal", "true");
-  root.setAttribute("aria-label", "Slide deck");
+  root.setAttribute("aria-label", t("slidesKicker", "Slide deck"));
   root.innerHTML = `
-    <button class="slides-overlay__close" type="button" aria-label="Close presentation">
+    <button class="slides-overlay__close" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
     </button>
     <div class="slides-overlay__stage" data-slides-stage></div>
   `;
+  root.querySelector(".slides-overlay__close").setAttribute("aria-label", t("slidesClose", "Close presentation"));
   document.body.appendChild(root);
   root.querySelector(".slides-overlay__close").addEventListener("click", close);
   // Background click closes — but not clicks inside .reveal (the slides).
@@ -110,7 +112,7 @@ async function open(trigger) {
   const labelSpan = trigger.querySelector("span");
   const origLabel = labelSpan ? labelSpan.textContent : "";
   trigger.setAttribute("aria-busy", "true");
-  if (labelSpan) labelSpan.textContent = "Loading presentation…";
+  if (labelSpan) labelSpan.textContent = t("slidesLoading", "Loading presentation…");
 
   try {
     await ensureReveal();
@@ -123,7 +125,7 @@ async function open(trigger) {
       const msg = document.createElement("p");
       msg.className = "slides-card__error";
       msg.setAttribute("role", "alert");
-      msg.textContent = "Couldn't load the presentation. Check your connection and try again.";
+      msg.textContent = t("slidesLoadError", "Couldn't load the presentation. Check your connection and try again.");
       body.appendChild(msg);
     }
     // eslint-disable-next-line no-console

@@ -1,0 +1,27 @@
+{{- /*
+  Resolve an image `src` for shortcodes (`image`, `figure`):
+    - leading `/`       → pass through `site-href.html` (handles baseURL subpath)
+    - absolute URI      → keep as-is (`https://...`, `//...`, etc.)
+    - relative path     → look up in `.page.Resources.GetMatch`, warn if missing
+
+  Args (dict):
+    src    (required) — raw src string from shortcode args
+    page   (required) — .Page context for bundle lookup
+    caller (optional) — shortcode name for warning messages (default "image")
+*/ -}}
+{{- $src    := .src | default "" -}}
+{{- $page   := .page -}}
+{{- $caller := .caller | default "image" -}}
+{{- $url    := $src -}}
+{{- $hasScheme := gt (len (findRE `^[A-Za-z][A-Za-z0-9+.-]*:` $src)) 0 -}}
+{{- $isAbsoluteURI := or $hasScheme (hasPrefix $src "//") -}}
+{{- if hasPrefix $src "/" -}}
+  {{- $url = partial "site-href.html" $src -}}
+{{- else if not $isAbsoluteURI -}}
+  {{- with $page.Resources.GetMatch $src -}}
+    {{- $url = .RelPermalink -}}
+  {{- else -}}
+    {{- warnidf (printf "%s-missing-%s" $caller $src) "{{< %s >}}: %q not found in page bundle %q" $caller $src $page.Path -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

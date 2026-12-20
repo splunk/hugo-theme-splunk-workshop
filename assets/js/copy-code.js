@@ -2,9 +2,18 @@
 // and, on every individual chroma line, a small "Copy" pill that appears on
 // hover so attendees can grab a single command from a multi-line script.
 
+import { t } from "./i18n.js";
+
 const ICON_COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
 const ICON_DONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 const COPY_KEY = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent) ? "⌘C" : "Ctrl+C";
+
+function setBtnLabel(btn, icon, text) {
+  btn.innerHTML = icon;
+  const span = document.createElement("span");
+  span.textContent = text;
+  btn.appendChild(span);
+}
 
 // Strip common prompt prefixes ("$ ", "# ", "> ") so a single-line copy from
 // a terminal block puts the actual command on the clipboard, not the prompt.
@@ -14,13 +23,18 @@ function cleanLineText(text) {
 }
 
 export function initCopyCode() {
+  const labelCopy   = t("copyCode", "Copy");
+  const labelCopied = t("copied", "Copied");
+  const labelFailed = t("copyFailed", "Copy failed — press {key}", { key: COPY_KEY });
+  const labelLine   = t("copyLine", "Copy this line");
+
   // Terminal copy — pulls ONLY the command lines (those rendered with a
   // .terminal__prompt child), skipping output, `#` comments, and the
   // trailing blinking-cursor row. The shell `$ ` prefix is painted via
   // ::before content, so it isn't in textContent — what we copy is the
   // command exactly as the user typed it.
   document.querySelectorAll(".terminal__copy").forEach((btn) => {
-    btn.innerHTML = `${ICON_COPY}<span>Copy</span>`;
+    setBtnLabel(btn, ICON_COPY, labelCopy);
     btn.addEventListener("click", async () => {
       const terminal = btn.closest(".terminal");
       if (!terminal) return;
@@ -32,22 +46,22 @@ export function initCopyCode() {
         .join("\n");
       try {
         await navigator.clipboard.writeText(commands);
-        btn.innerHTML = `${ICON_DONE}<span>Copied</span>`;
+        setBtnLabel(btn, ICON_DONE, labelCopied);
         btn.classList.add("is-copied");
         setTimeout(() => {
-          btn.innerHTML = `${ICON_COPY}<span>Copy</span>`;
+          setBtnLabel(btn, ICON_COPY, labelCopy);
           btn.classList.remove("is-copied");
         }, 1600);
       } catch {
-        btn.innerHTML = `<span>Copy failed — press ${COPY_KEY}</span>`;
-        setTimeout(() => { btn.innerHTML = `${ICON_COPY}<span>Copy</span>`; }, 2400);
+        setBtnLabel(btn, "", labelFailed);
+        setTimeout(() => { setBtnLabel(btn, ICON_COPY, labelCopy); }, 2400);
       }
     });
   });
 
   // Block-level copy button (existing behaviour — full code block).
   document.querySelectorAll(".code-block__copy").forEach((btn) => {
-    btn.innerHTML = `${ICON_COPY}<span>Copy</span>`;
+    setBtnLabel(btn, ICON_COPY, labelCopy);
     btn.addEventListener("click", async () => {
       const block = btn.closest(".code-block");
       const pre = block?.querySelector("pre");
@@ -62,15 +76,15 @@ export function initCopyCode() {
       }
       try {
         await navigator.clipboard.writeText(code);
-        btn.innerHTML = `${ICON_DONE}<span>Copied</span>`;
+        setBtnLabel(btn, ICON_DONE, labelCopied);
         btn.classList.add("is-copied");
         setTimeout(() => {
-          btn.innerHTML = `${ICON_COPY}<span>Copy</span>`;
+          setBtnLabel(btn, ICON_COPY, labelCopy);
           btn.classList.remove("is-copied");
         }, 1600);
       } catch {
-        btn.innerHTML = `<span>Copy failed — press ${COPY_KEY}</span>`;
-        setTimeout(() => { btn.innerHTML = `${ICON_COPY}<span>Copy</span>`; }, 2400);
+        setBtnLabel(btn, "", labelFailed);
+        setTimeout(() => { setBtnLabel(btn, ICON_COPY, labelCopy); }, 2400);
       }
     });
   });
@@ -86,8 +100,8 @@ export function initCopyCode() {
       const pill = document.createElement("button");
       pill.type = "button";
       pill.className = "line-copy";
-      pill.setAttribute("aria-label", "Copy this line");
-      pill.textContent = "Copy";
+      pill.setAttribute("aria-label", labelLine);
+      pill.textContent = labelCopy;
       pill.addEventListener("click", async (e) => {
         e.stopPropagation();
         // Read text from the chroma <span class="cl"> child rather than the
@@ -97,15 +111,15 @@ export function initCopyCode() {
         const text = cleanLineText(cl ? cl.innerText : line.innerText);
         try {
           await navigator.clipboard.writeText(text);
-          pill.textContent = "Copied";
+          pill.textContent = labelCopied;
           pill.classList.add("is-copied");
           setTimeout(() => {
-            pill.textContent = "Copy";
+            pill.textContent = labelCopy;
             pill.classList.remove("is-copied");
           }, 1600);
         } catch {
           pill.textContent = COPY_KEY;
-          setTimeout(() => { pill.textContent = "Copy"; }, 2400);
+          setTimeout(() => { pill.textContent = labelCopy; }, 2400);
         }
       });
       line.appendChild(pill);

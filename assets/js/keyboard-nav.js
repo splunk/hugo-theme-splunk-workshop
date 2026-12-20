@@ -7,6 +7,11 @@
 //   - a tab control is focused (tabs.js owns ←/→ there)
 
 import { lock, unlock } from "./scroll-lock.js";
+import { t } from "./i18n.js";
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
 
 function isTyping(target) {
   if (!target) return false;
@@ -36,17 +41,17 @@ function buildHelp() {
   const searchChord = isApple ? "<kbd>&#8984;K</kbd>" : "<kbd>Ctrl</kbd>+<kbd>K</kbd>";
   root.innerHTML = `
     <div class="kbd-help__panel" role="dialog" aria-modal="true" aria-labelledby="kbd-help-title">
-      <h2 id="kbd-help-title" class="kbd-help__title">Keyboard shortcuts</h2>
+      <h2 id="kbd-help-title" class="kbd-help__title">${esc(t("keyboardShortcuts", "Keyboard shortcuts"))}</h2>
       <dl class="kbd-help__list">
-        <div><dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>Previous / next page</dd></div>
-        <div><dt><kbd>/</kbd> <span class="kbd-help__sep">or</span> ${searchChord}</dt><dd>Open search</dd></div>
-        <div><dt><kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>Navigate search results</dd></div>
-        <div><dt><kbd>Enter</kbd></dt><dd>Open selected search result</dd></div>
-        <div><dt><kbd>Esc</kbd></dt><dd>Close open modal or menu</dd></div>
-        <div class="kbd-help__row--presenter"><dt><kbd>P</kbd> <kbd>P</kbd></dt><dd>Toggle presenter notes (press twice)</dd></div>
-        <div><dt><kbd>?</kbd></dt><dd>Show keyboard shortcuts</dd></div>
+        <div><dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>${esc(t("kbdPrevNext", "Previous / next page"))}</dd></div>
+        <div><dt><kbd>/</kbd> <span class="kbd-help__sep">${esc(t("kbdOr", "or"))}</span> ${searchChord}</dt><dd>${esc(t("kbdOpenSearch", "Open search"))}</dd></div>
+        <div><dt><kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>${esc(t("kbdNavigateSearch", "Navigate search results"))}</dd></div>
+        <div><dt><kbd>Enter</kbd></dt><dd>${esc(t("kbdOpenResult", "Open selected search result"))}</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>${esc(t("kbdCloseModal", "Close open modal or menu"))}</dd></div>
+        <div class="kbd-help__row--presenter"><dt><kbd>P</kbd> <kbd>P</kbd></dt><dd>${esc(t("kbdTogglePresenter", "Toggle presenter notes (press twice)"))}</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>${esc(t("kbdShowShortcuts", "Show keyboard shortcuts"))}</dd></div>
       </dl>
-      <button type="button" class="kbd-help__close">Close <kbd>Esc</kbd></button>
+      <button type="button" class="kbd-help__close">${esc(t("kbdClose", "Close"))} <kbd>Esc</kbd></button>
     </div>`;
   // Click outside the panel closes
   root.addEventListener("click", (e) => {

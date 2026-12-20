@@ -5,6 +5,19 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.40] - 2026-12-20
+
+### Fixed
+
+- **Guarded `localStorage.getItem` in theme startup.** `theme-toggle.js` now wraps `getMode()` in `try/catch` so browsers with blocked storage fall back to `"auto"` instead of aborting `main.js` before search, tabs, quizzes, and copy buttons initialize.
+- **Search highlighting no longer corrupts HTML tags or entities.** `highlight()` now runs a single longest-first match against decoded plain text and escapes each slice separately, preventing multi-term queries (or terms like `"amp"` / `"mark"`) from matching inside `&amp;` or `<mark>`.
+- **Safer Markdown links, images, and Mermaid CDN loading.** Removed `safeURL` from Markdown links and image shortcodes so Hugo’s built-in URL sanitizer blocks dangerous schemes like `javascript:`; validated `width` and `height` lengths in `{{< image >}}` before `safeCSS`; and switched Mermaid to a deferred UMD script pinned with a `sha384` Subresource Integrity hash.
+- **Faster search scoring and shared image resolution.** Pre-lowercased searchable fields once on index load and compiled term regexes once per query in `search.js`; extracted shared image URL resolution into `layouts/_partials/resolve-image-url.html`.
+
+### Added
+
+- **Client-side JavaScript `i18n` support.** Added `layouts/_partials/chrome/js-i18n.html` and `assets/js/i18n.js` so search, keyboard shortcuts, code copy/expand, lightbox, slide decks, mobile nav, and presenter controls read translated strings from `i18n/<lang>.yaml` with English fallbacks.
+
 ## [0.13.39] - 2026-12-15
 
 ### Docs

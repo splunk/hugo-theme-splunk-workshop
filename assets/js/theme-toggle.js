@@ -17,8 +17,12 @@ const KEY = "splunk-workshop-theme";
 const VALID = new Set(["light", "dark", "auto"]);
 
 export function getMode() {
-  const v = localStorage.getItem(KEY);
-  return VALID.has(v) ? v : "auto";
+  try {
+    const v = localStorage.getItem(KEY);
+    return VALID.has(v) ? v : "auto";
+  } catch {
+    return "auto";
+  }
 }
 
 function resolved() {

@@ -83,8 +83,18 @@
     {{- with index $iconsData.icons $target -}}{{- $iconMap = merge $iconMap (dict $alias .) -}}{{- end -}}
   {{- end }}
   <script>window.__themeLucideIcons={{ $iconMap | jsonify | safeJS }};</script>
+  {{- /* To bump Mermaid: update the version and recompute the SRI hash:
+         curl -sSL <url> | openssl dgst -sha384 -binary | openssl base64 -A */ -}}
+  <script defer
+          src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"
+          integrity="sha384-WmdflGW9aGfoBdHc4rRyWzYuAjEmDwMdGdiPNacbwfGKxBW/SO6guzuQ76qjnSlr"
+          crossorigin="anonymous"></script>
   <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+    const mermaid = window.mermaid;
+    if (!mermaid) {
+      // eslint-disable-next-line no-console
+      console.warn("mermaid failed to load");
+    } else {
     const themeFor = () => document.documentElement.dataset.theme === "dark" ? "dark" : "default";
     // `antiscript` matches relearn; allows <br>/<strong>/&nbsp; in labels
     // while still blocking <script> + click handlers.
@@ -184,5 +194,6 @@
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+    }
   </script>
 {{ end }}

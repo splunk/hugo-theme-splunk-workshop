@@ -8,7 +8,7 @@
 {{- end -}}
 <figure class="figure">
   <div class="figure__inner">
-    <img src="{{ $src | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+    <img src="{{ $src }}" alt="{{ .Text }}" loading="lazy" decoding="async">
   </div>
   {{ with .Title }}<figcaption class="figure__caption">{{ . }}</figcaption>{{ end }}
 </figure>

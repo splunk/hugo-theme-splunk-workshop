@@ -182,3 +182,73 @@
   translation: "Advanced"
 - id: difficultyExpert
   translation: "Expert"
+- id: searchResultsLabel
+  translation: "Search results"
+- id: searchLoading
+  translation: "Loading search index…"
+- id: searchError
+  translation: "Search couldn't load. Check your connection and reopen search to retry."
+- id: searchNoMatch
+  translation: 'No workshops or pages match "{query}". Try a shorter or broader term.'
+- id: searchCategoriesHint
+  translation: "Workshop categories — type to search every page"
+- id: searchNavigate
+  translation: "navigate"
+- id: searchOpen
+  translation: "open"
+- id: searchClose
+  translation: "close"
+- id: kbdPrevNext
+  translation: "Previous / next page"
+- id: kbdOpenSearch
+  translation: "Open search"
+- id: kbdNavigateSearch
+  translation: "Navigate search results"
+- id: kbdOpenResult
+  translation: "Open selected search result"
+- id: kbdCloseModal
+  translation: "Close open modal or menu"
+- id: kbdTogglePresenter
+  translation: "Toggle presenter notes (press twice)"
+- id: kbdShowShortcuts
+  translation: "Show keyboard shortcuts"
+- id: kbdClose
+  translation: "Close"
+- id: kbdOr
+  translation: "or"
+- id: copyLine
+  translation: "Copy this line"
+- id: copyFailed
+  translation: "Copy failed — press {key}"
+- id: showFullCode
+  translation: "Show full code"
+- id: showFullScreenshot
+  translation: "Show full screenshot"
+- id: collapseScreenshot
+  translation: "Collapse screenshot"
+- id: imagePreview
+  translation: "Image preview"
+- id: fitToScreen
+  translation: "Fit to screen"
+- id: actualWidth
+  translation: "Actual width"
+- id: closeImagePreview
+  translation: "Close image preview"
+- id: openImagePreview
+  translation: "Open image preview"
+- id: slidesLoading
+  translation: "Loading presentation…"
+- id: slidesLoadError
+  translation: "Couldn't load the presentation. Check your connection and try again."
+- id: slidesClose
+  translation: "Close presentation"
+- id: closeMenu
+  translation: "Close menu"
+- id: presenterLabel
+  translation: "Presenter"
+- id: presenterNotes
+  translation: "Presenter notes"
+- id: presenterHide
+  translation: "Hide presenter notes (or press P twice)"
+- id: presenterShow
+  translation: "Show presenter notes (or press P twice)"
