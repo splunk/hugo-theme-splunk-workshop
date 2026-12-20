@@ -13,6 +13,8 @@
 // from the default `auto` it took two clicks to reach dark. Simple toggle wins.
 
 // Key MUST match the pre-paint script literal in chrome/head.html.
+import { t } from "./i18n.js";
+
 const KEY = "splunk-workshop-theme";
 const VALID = new Set(["light", "dark", "auto"]);
 
@@ -49,14 +51,21 @@ export function setMode(mode) {
 }
 
 function labelFor() {
-  const opposite = resolved() === "dark" ? "light" : "dark";
-  return `Switch to ${opposite} mode`;
+  return resolved() === "dark"
+    ? t("themeSwitchLight", "Switch to light mode")
+    : t("themeSwitchDark", "Switch to dark mode");
 }
 
 function tooltipFor(mode) {
-  const opposite = resolved() === "dark" ? "light" : "dark";
-  if (mode === "auto") return `Switch to ${opposite} mode (currently following system)`;
-  return `Switch to ${opposite} mode (Shift-click to follow system)`;
+  const toLight = resolved() === "dark";
+  if (mode === "auto") {
+    return toLight
+      ? t("themeSwitchLightAuto", "Switch to light mode (currently following system)")
+      : t("themeSwitchDarkAuto", "Switch to dark mode (currently following system)");
+  }
+  return toLight
+    ? t("themeSwitchLightOverride", "Switch to light mode (Shift-click to follow system)")
+    : t("themeSwitchDarkOverride", "Switch to dark mode (Shift-click to follow system)");
 }
 
 function refresh(btn) {

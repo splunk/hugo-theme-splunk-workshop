@@ -1,7 +1,7 @@
 {{- /* Home → Ancestors → current page. Plain text only — markdownify on
        numbered titles like "1. Verify Agent" emits `<ol><li>...</li></ol>`
        inside the link and breaks the inline DOM. */ -}}
-<nav class="breadcrumb" aria-label="Breadcrumb">
+<nav class="breadcrumb" aria-label="{{ i18n "breadcrumbNav" | default "Breadcrumb" }}">
   <a href="{{ partial "site-href.html" "/" }}">{{ i18n "home" }}</a>
   {{- $pages := .Ancestors.Reverse -}}
   {{- range $pages -}}

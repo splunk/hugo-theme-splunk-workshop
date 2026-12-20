@@ -5,6 +5,14 @@ All notable changes to the Splunk Workshop Theme are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.13.41] - 2026-12-20
+
+### Fixed
+
+- **Restored visible keyboard focus rings on inline content links.** `.content :is(p, li, dd) a:not([class]):focus-visible` previously set `color: transparent` for the gradient hover effect, making `outline: 2px solid currentColor` invisible. Added an explicit `--color-accent` focus ring, themed text carets with `caret-color`, and added `:focus-within` states to the browse filter and search inputs.
+- **Improved mobile hero contrast against the brand bloom.** On viewports `≤ 720px`, `.light-trails--hero` now softens and fades away from the top-left copy so the eyebrow and display headline stay legible while preserving the lower-right brand glow.
+- **Eliminated remaining hardcoded English UI fragments and misaligned accessible names.** Localized quiz status announcements, theme-toggle labels/tooltips, code/terminal copy buttons, difficulty dots, file trees, and header/breadcrumb/footer landmarks with 18 new `i18n` keys.
+
 ## [0.13.40] - 2026-12-20
 
 ### Fixed

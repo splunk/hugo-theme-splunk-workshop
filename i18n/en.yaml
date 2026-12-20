@@ -252,3 +252,39 @@
   translation: "Hide presenter notes (or press P twice)"
 - id: presenterShow
   translation: "Show presenter notes (or press P twice)"
+- id: brandHome
+  translation: "{{ .Brand }} — home"
+- id: primaryNav
+  translation: "Primary"
+- id: githubRepo
+  translation: "GitHub repository"
+- id: breadcrumbNav
+  translation: "Breadcrumb"
+- id: socialLinks
+  translation: "Social links"
+- id: copyCodeLabel
+  translation: "Copy code"
+- id: copyCommands
+  translation: "Copy commands"
+- id: difficultyLevel
+  translation: "Difficulty {{ .Level }} of {{ .Max }}"
+- id: fileTree
+  translation: "File tree"
+- id: quizCorrect
+  translation: "Correct"
+- id: quizIncorrect
+  translation: "Incorrect"
+- id: quizIncorrectWithAnswer
+  translation: "Incorrect — the correct answer is: {answer}"
+- id: themeSwitchLight
+  translation: "Switch to light mode"
+- id: themeSwitchDark
+  translation: "Switch to dark mode"
+- id: themeSwitchLightAuto
+  translation: "Switch to light mode (currently following system)"
+- id: themeSwitchDarkAuto
+  translation: "Switch to dark mode (currently following system)"
+- id: themeSwitchLightOverride
+  translation: "Switch to light mode (Shift-click to follow system)"
+- id: themeSwitchDarkOverride
+  translation: "Switch to dark mode (Shift-click to follow system)"

@@ -42,6 +42,11 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   padding: 0.6rem 0.9rem;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.browse__filter:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 20%, transparent);
 }
 .browse__filter svg { width: 1rem; height: 1rem; color: var(--color-accent); flex-shrink: 0; }
 .browse__filter input {

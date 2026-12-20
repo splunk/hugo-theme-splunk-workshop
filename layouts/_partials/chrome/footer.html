@@ -21,7 +21,7 @@
     {{ with $p.social }}
     {{- $hasAny := or .github (or .twitter (or .linkedin (or .youtube (or .mastodon (or .bluesky .rss))))) -}}
     {{- if $hasAny }}
-    <ul class="site-footer__social" aria-label="Social links">
+    <ul class="site-footer__social" aria-label="{{ i18n "socialLinks" | default "Social links" }}">
       {{ with .github   }}<li><a href="{{ . }}" target="_blank" rel="noopener" aria-label="GitHub">{{ partial "icon-svg.html" "github"   }}</a></li>{{ end }}
       {{ with .twitter  }}<li><a href="{{ . }}" target="_blank" rel="noopener" aria-label="X (Twitter)">{{ partial "icon-svg.html" "x"        }}</a></li>{{ end }}
       {{ with .linkedin }}<li><a href="{{ . }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ partial "icon-svg.html" "linkedin" }}</a></li>{{ end }}

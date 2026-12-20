@@ -92,8 +92,16 @@ a:hover { color: var(--color-accent-text); }
      (inline padding doesn't participate in line-box height). */
   padding-bottom: 0.05em;
 }
+/* Restore a visible focus ring on inline content links: `color: transparent`
+   above makes the global `outline: 2px solid currentColor` invisible. */
+.content :is(p, li, dd) a:not([class]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
 
 ::selection { background: var(--color-accent); color: #fff; }
+input, textarea { caret-color: var(--color-accent); }
 
 /* ------ Focus rings — keyboard-only via :focus-visible ------ */
 /* Ring uses `currentColor` so it contrasts every surface — the previous

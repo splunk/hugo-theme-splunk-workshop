@@ -25,7 +25,7 @@
   <div class="terminal__bar">
     <span class="terminal__dots"><span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span></span>
     <span class="terminal__title">{{ $title }}</span>
-    {{- if $hasCommand }}<button type="button" class="terminal__copy" aria-label="Copy commands"></button>{{ end -}}
+    {{- if $hasCommand }}<button type="button" class="terminal__copy" aria-label="{{ i18n "copyCommands" | default "Copy commands" }}"></button>{{ end -}}
   </div>
   <div class="terminal__body"><code>{{- range $i, $line := split $body "\n" -}}
 {{- if hasPrefix $line "$ " -}}

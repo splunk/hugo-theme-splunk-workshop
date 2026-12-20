@@ -1,4 +1,5 @@
 // Quiz — multiple choice with reveal-on-click feedback.
+import { t } from "./i18n.js";
 
 export function initQuiz() {
   document.querySelectorAll("[data-quiz]").forEach((quiz) => {
@@ -22,14 +23,18 @@ export function initQuiz() {
       if (quiz.classList.contains("is-answered")) return;
       const correct = opt.dataset.correct === "true";
       opt.classList.add(correct ? "is-correct" : "is-wrong");
-      let msg = correct ? "Correct" : "Incorrect";
+      let msg = correct
+        ? t("quizCorrect", "Correct")
+        : t("quizIncorrect", "Incorrect");
       if (!correct) {
         opts.forEach((o) => {
           if (o.dataset.correct === "true") {
             o.classList.add("is-correct");
             const answerEl = o.querySelector(".quiz__option-text");
             const text = answerEl ? answerEl.textContent.trim() : "";
-            if (text) msg += ` — the correct answer is: ${text}`;
+            if (text) {
+              msg = t("quizIncorrectWithAnswer", "Incorrect — the correct answer is: {answer}", { answer: text });
+            }
           }
         });
       }

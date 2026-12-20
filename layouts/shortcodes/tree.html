@@ -14,7 +14,7 @@
 {{- $body    := trim .Inner "\n\r" -}}
 {{- $pattern := .Get "pattern" -}}
 {{- if $body -}}
-  <pre class="file-tree" aria-label="File tree">{{- range $line := split $body "\n" -}}
+  <pre class="file-tree" aria-label="{{ i18n "fileTree" | default "File tree" }}">{{- range $line := split $body "\n" -}}
 {{- $isDir := strings.Contains $line "/" -}}
 <span class="{{ if $isDir }}file-tree__dir-line{{ end }}">{{ $line }}</span>
 {{ end -}}</pre>

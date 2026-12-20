@@ -774,6 +774,17 @@
 [data-theme="dark"] .light-trails--hero {
   background-image: var(--hero-bg-dark);
 }
+/* On narrow viewports `right top / cover` crops to the saturated bloom edge
+   directly behind the eyebrow and display headline. Fade the bloom away from
+   the top-left copy so headline and eyebrow keep crisp contrast while the
+   brand glow stays visible in the lower-right corner. */
+@media (max-width: 720px) {
+  .light-trails--hero {
+    opacity: 0.42;
+    -webkit-mask-image: linear-gradient(145deg, transparent 22%, black 88%);
+    mask-image: linear-gradient(145deg, transparent 22%, black 88%);
+  }
+}
 /* Fallback for sites that set heroBackground* to "" — render a soft radial
    gradient bloom in the same position. */
 .light-trails--hero:where([style*="--hero-bg-light:none"]),
